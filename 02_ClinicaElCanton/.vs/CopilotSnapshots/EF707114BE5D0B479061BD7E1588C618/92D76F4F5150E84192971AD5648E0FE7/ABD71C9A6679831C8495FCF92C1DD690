@@ -1,0 +1,71 @@
+﻿using ClinicaElCanton.Models;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System;
+using System.Collections.ObjectModel;
+
+namespace ClinicaElCanton.ViewModels;
+
+public partial class MainWindowViewModel : ViewModelBase
+{
+    [ObservableProperty]
+    private DateTime fechaSeleccionada;
+
+    [ObservableProperty]
+    private string medicoSeleccionado = "Dr. Henríquez";
+
+    [ObservableProperty]
+    private bool enviarSMS = true;
+
+    [ObservableProperty]
+    private bool primeraConsulta;
+
+    [ObservableProperty]
+    private string resumen = "";
+
+    public ObservableCollection<HorarioItem> Horarios { get; set; } = new();
+
+    public MainWindowViewModel()
+    {
+        FechaSeleccionada = DateTime.Today;
+
+        Horarios.Add(new HorarioItem { Hora = "8:00" });
+        Horarios.Add(new HorarioItem { Hora = "8:30" });
+        Horarios.Add(new HorarioItem { Hora = "9:00", Ocupado = true });
+
+        Horarios.Add(new HorarioItem { Hora = "9:30" });
+        Horarios.Add(new HorarioItem { Hora = "10:00", Ocupado = true });
+        Horarios.Add(new HorarioItem { Hora = "10:30" });
+
+        Horarios.Add(new HorarioItem { Hora = "11:00" });
+        Horarios.Add(new HorarioItem { Hora = "11:30" });
+        Horarios.Add(new HorarioItem { Hora = "14:00", Ocupado = true });
+
+        ActualizarResumen();
+    }
+
+    partial void OnFechaSeleccionadaChanged(DateTime value)
+    {
+        ActualizarResumen();
+    }
+
+    partial void OnMedicoSeleccionadoChanged(string value)
+    {
+        ActualizarResumen();
+    }
+
+    private void ActualizarResumen()
+    {
+        Resumen = $"{FechaSeleccionada:dddd dd MMMM yyyy}\n{MedicoSeleccionado}";
+    }
+
+    [RelayCommand]
+    private void Agendar()
+    {
+        string mensaje = "Cita registrada correctamente";
+
+        if (EnviarSMS)
+            mensaje += "\nRecordatorio enviado al teléfono del paciente";
+
+    }
+}

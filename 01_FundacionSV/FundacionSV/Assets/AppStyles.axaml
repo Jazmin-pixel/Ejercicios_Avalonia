@@ -1,0 +1,151 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Styles.Resources>
+        <SolidColorBrush x:Key="PurplePrimaryBrush" Color="#7C3AED"/>
+        <SolidColorBrush x:Key="PurpleLightBrush"   Color="#EDE9FE"/>
+        <SolidColorBrush x:Key="PurpleDarkBrush"    Color="#5B21B6"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush"   Color="#1C1C2E"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B7280"/>
+        <SolidColorBrush x:Key="BorderBrush"        Color="#D1D5DB"/>
+        <SolidColorBrush x:Key="BackgroundPageBrush" Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="InputBgBrush"       Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="DisabledBgBrush"    Color="#F3F4F6"/>
+        <SolidColorBrush x:Key="SectionLabelBrush"  Color="#7C3AED"/>
+    </Styles.Resources>
+
+    <!-- ── Etiqueta de campo ── -->
+    <Style Selector="TextBlock.FieldLabel">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+
+    <!-- ── Etiqueta de sección ── -->
+    <Style Selector="TextBlock.SectionLabel">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource SectionLabelBrush}"/>
+        <Setter Property="Margin" Value="0,24,0,16"/>
+    </Style>
+
+    <!-- ── TextBox base ── -->
+    <Style Selector="TextBox.AppInput">
+        <Setter Property="Background" Value="{StaticResource InputBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Height" Value="40"/>
+    </Style>
+    <Style Selector="TextBox.AppInput:focus /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{StaticResource PurplePrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- ── TextBox multiline ── -->
+    <Style Selector="TextBox.AppInputMulti">
+        <Setter Property="Background" Value="{StaticResource InputBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="AcceptsReturn" Value="True"/>
+        <Setter Property="Height" Value="80"/>
+    </Style>
+    <Style Selector="TextBox.AppInputMulti:focus /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{StaticResource PurplePrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+    </Style>
+
+    <!-- ── TextBox disabled ── -->
+    <Style Selector="TextBox.DisabledInput">
+        <Setter Property="Background" Value="{StaticResource DisabledBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="IsReadOnly" Value="True"/>
+    </Style>
+
+    <!-- ── ComboBox ── -->
+    <Style Selector="ComboBox.AppCombo">
+        <Setter Property="Background" Value="{StaticResource InputBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="10,0"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+
+    <!-- ── CheckBox ── -->
+    <Style Selector="CheckBox.AppCheck">
+        <Setter Property="FontSize" Value="13.5"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Margin" Value="0,4"/>
+    </Style>
+
+    <!-- ── Botón primario ── -->
+    <Style Selector="Button.BtnPrimary">
+        <Setter Property="Background" Value="{StaticResource PurplePrimaryBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="24,10"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="40"/>
+    </Style>
+    <Style Selector="Button.BtnPrimary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PurpleDarkBrush}"/>
+    </Style>
+
+    <!-- ── Botón outline ── -->
+    <Style Selector="Button.BtnOutline">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="24,10"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="40"/>
+    </Style>
+
+    <!-- ── Botón ghost ── -->
+    <Style Selector="Button.BtnGhost">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Height" Value="40"/>
+    </Style>
+
+    <!-- ── TabItem ── -->
+    <Style Selector="TabItem">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+    <Style Selector="TabItem:selected">
+        <Setter Property="Foreground" Value="{StaticResource PurplePrimaryBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+</Styles>

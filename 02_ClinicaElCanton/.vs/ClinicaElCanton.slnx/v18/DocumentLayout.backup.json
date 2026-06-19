@@ -1,0 +1,111 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|c:\\users\\josea\\desktop\\programas visual2026\\clinicaelcanton\\clinicaelcanton\\viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|solutionrelative:clinicaelcanton\\viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|c:\\users\\josea\\desktop\\programas visual2026\\clinicaelcanton\\clinicaelcanton\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|solutionrelative:clinicaelcanton\\app.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|c:\\users\\josea\\desktop\\programas visual2026\\clinicaelcanton\\clinicaelcanton\\horarioitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|solutionrelative:clinicaelcanton\\horarioitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|c:\\users\\josea\\desktop\\programas visual2026\\clinicaelcanton\\clinicaelcanton\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|solutionrelative:clinicaelcanton\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|c:\\users\\josea\\desktop\\programas visual2026\\clinicaelcanton\\clinicaelcanton\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{76C5AF3D-6521-0350-5DC9-96CD19C7D030}|ClinicaElCanton\\ClinicaElCanton.csproj|solutionrelative:clinicaelcanton\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{73068c07-fba1-453f-99ae-6edf972119b2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "App.axaml",
+              "DocumentMoniker": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\App.axaml",
+              "RelativeDocumentMoniker": "ClinicaElCanton\\App.axaml",
+              "ToolTip": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\App.axaml",
+              "RelativeToolTip": "ClinicaElCanton\\App.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-06-19T00:52:38.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainWindowViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeDocumentMoniker": "ClinicaElCanton\\ViewModels\\MainWindowViewModel.cs",
+              "ToolTip": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeToolTip": "ClinicaElCanton\\ViewModels\\MainWindowViewModel.cs",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAkwG4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T00:37:22.273Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HorarioItem.cs",
+              "DocumentMoniker": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\HorarioItem.cs",
+              "RelativeDocumentMoniker": "ClinicaElCanton\\HorarioItem.cs",
+              "ToolTip": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\HorarioItem.cs",
+              "RelativeToolTip": "ClinicaElCanton\\HorarioItem.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAEwBEAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T00:31:59.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MainWindow.axaml",
+              "DocumentMoniker": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\MainWindow.axaml",
+              "RelativeDocumentMoniker": "ClinicaElCanton\\MainWindow.axaml",
+              "ToolTip": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\MainWindow.axaml",
+              "RelativeToolTip": "ClinicaElCanton\\MainWindow.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-06-19T00:31:36.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MainWindow.axaml.cs",
+              "DocumentMoniker": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\MainWindow.axaml.cs",
+              "RelativeDocumentMoniker": "ClinicaElCanton\\MainWindow.axaml.cs",
+              "ToolTip": "C:\\Users\\josea\\Desktop\\Programas Visual2026\\ClinicaElCanton\\ClinicaElCanton\\MainWindow.axaml.cs",
+              "RelativeToolTip": "ClinicaElCanton\\MainWindow.axaml.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAiwBAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-19T00:31:35.499Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AlcaldiaColon.App"
+             xmlns:local="using:AlcaldiaColon"
+             RequestedThemeVariant="Light">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <!-- Paleta de colores Alcaldía Colón -->
+      <Color x:Key="PrimaryPurple">#6B3FA0</Color>
+      <Color x:Key="PrimaryPurpleLight">#EDE7F6</Color>
+      <Color x:Key="AccentGreen">#4CAF50</Color>
+      <Color x:Key="AccentOrange">#FF9800</Color>
+      <Color x:Key="AccentRed">#F44336</Color>
+      <Color x:Key="TextPrimary">#1A1A2E</Color>
+      <Color x:Key="TextSecondary">#6B7280</Color>
+      <Color x:Key="BorderColor">#E5E7EB</Color>
+      <Color x:Key="BackgroundPage">#F8F7FC</Color>
+      <Color x:Key="CardBackground">#FFFFFF</Color>
+      <Color x:Key="SectionLabel">#6B3FA0</Color>
+
+      <SolidColorBrush x:Key="PrimaryPurpleBrush" Color="{StaticResource PrimaryPurple}"/>
+      <SolidColorBrush x:Key="PrimaryPurpleLightBrush" Color="{StaticResource PrimaryPurpleLight}"/>
+      <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}"/>
+      <SolidColorBrush x:Key="AccentOrangeBrush" Color="{StaticResource AccentOrange}"/>
+      <SolidColorBrush x:Key="AccentRedBrush" Color="{StaticResource AccentRed}"/>
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+      <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+      <SolidColorBrush x:Key="BackgroundPageBrush" Color="{StaticResource BackgroundPage}"/>
+      <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackground}"/>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="TextBlock.SectionLabel">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource PrimaryPurpleBrush}"/>
+      <Setter Property="LetterSpacing" Value="1.2"/>
+      <Setter Property="Margin" Value="0,16,0,8"/>
+    </Style>
+
+    <Style Selector="TextBox.FormInput">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <Style Selector="TextBox.FormInput:focus">
+      <Setter Property="BorderBrush" Value="{StaticResource PrimaryPurpleBrush}"/>
+    </Style>
+
+    <Style Selector="Button.PrimaryBtn">
+      <Setter Property="Background" Value="{StaticResource PrimaryPurpleBrush}"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="24,12"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <Style Selector="Button.PrimaryBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#5A2D8F"/>
+    </Style>
+
+    <Style Selector="Button.SecondaryBtn">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="24,12"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+    <Style Selector="Button.GpsBtn">
+      <Setter Property="Background" Value="#FFF3E0"/>
+      <Setter Property="Foreground" Value="#E65100"/>
+      <Setter Property="BorderBrush" Value="#FFCC80"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12,10"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+
+  </Application.Styles>
+
+</Application>

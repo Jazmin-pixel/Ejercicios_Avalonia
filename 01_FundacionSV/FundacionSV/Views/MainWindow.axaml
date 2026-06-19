@@ -1,0 +1,495 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FundacionSV.ViewModels"
+        x:Class="FundacionSV.Views.MainWindow"
+        x:DataType="vm:BeneficiarioViewModel"
+        Title="FundaciónSV — Nuevo beneficiario"
+        Width="740" Height="700"
+        MinWidth="640" MinHeight="580"
+        Background="#FAFAFA"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="PreferSystemChrome"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ══ Barra de título personalizada ══ -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="0,0,0,1"
+                IsHitTestVisible="True">
+            <Grid ColumnDefinitions="Auto,*,Auto" Height="40">
+
+                <!-- Icono app -->
+                <Border Grid.Column="0"
+                        Width="28" Height="28"
+                        CornerRadius="6"
+                        Background="#7C3AED"
+                        Margin="12,0,8,0"
+                        VerticalAlignment="Center">
+                    <TextBlock Text="F"
+                               Foreground="White"
+                               FontWeight="Bold"
+                               FontSize="15"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+
+                <!-- Título -->
+                <TextBlock Grid.Column="1"
+                           Text="FundaciónSV — Nuevo beneficiario"
+                           FontSize="13"
+                           Foreground="#374151"
+                           VerticalAlignment="Center"/>
+
+                <!-- Badge plataforma + controles ventana -->
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            Spacing="6"
+                            VerticalAlignment="Center"
+                            Margin="0,0,12,0">
+                    <Border Background="#F3F4F6"
+                            CornerRadius="4"
+                            Padding="8,2">
+                        <TextBlock Text="LINUX X64"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   Foreground="#6B7280"/>
+                    </Border>
+                    <!-- Botones de ventana simulados (decorativos) -->
+                    <Ellipse Width="12" Height="12" Fill="#F59E0B"/>
+                    <Ellipse Width="12" Height="12" Fill="#10B981"/>
+                    <Ellipse Width="12" Height="12" Fill="#EF4444"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ══ Contenido principal ══ -->
+        <ScrollViewer Grid.Row="1"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="36,28,36,28" Spacing="0">
+
+                <!-- Título del formulario -->
+                <TextBlock Text="Registro de beneficiario"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#1C1C2E"/>
+                <TextBlock Text="Datos personales y situación socioeconómica del beneficiario."
+                           FontSize="13.5"
+                           Foreground="#6B7280"
+                           Margin="0,4,0,20"/>
+
+                <!-- ══ Pestañas ══ -->
+                <TabControl>
+
+                    <!-- ─────────────── TAB 1: DATOS PERSONALES ─────────────── -->
+                    <TabItem Header="Datos personales">
+                        <StackPanel Margin="0,20,0,0" Spacing="0">
+
+                            <!-- Fila: Avatar + campos nombre/doc -->
+                            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto">
+
+                                <!-- Avatar con iniciales -->
+                                <StackPanel Grid.Column="0"
+                                            Width="110"
+                                            HorizontalAlignment="Center"
+                                            Spacing="10"
+                                            Margin="0,0,24,0">
+                                    <Border Width="90" Height="90"
+                                            CornerRadius="45"
+                                            HorizontalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                                                <GradientStop Color="#A78BFA" Offset="0"/>
+                                                <GradientStop Color="#7C3AED" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <TextBlock Text="{Binding Iniciales}"
+                                                   Foreground="White"
+                                                   FontSize="28"
+                                                   FontWeight="Bold"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Button Content="Cambiar foto"
+                                            HorizontalAlignment="Center"
+                                            Classes="BtnGhost"
+                                            FontSize="12"
+                                            Padding="8,4"/>
+                                </StackPanel>
+
+                                <!-- Campos personales -->
+                                <StackPanel Grid.Column="1" Spacing="14">
+
+                                    <!-- Nombre + Documento -->
+                                    <Grid ColumnDefinitions="*,24,*">
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="Nombre completo"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <TextBox Classes="AppInput"
+                                                     Text="{Binding NombreCompleto}"
+                                                     Watermark="Ej. Rosa María Cardona Pineda"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="Documento"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <TextBox Classes="AppInput"
+                                                     Text="{Binding Documento}"
+                                                     Watermark="00000000-0"/>
+                                            <TextBlock Text="DUI / Carnet de minoridad / Pasaporte"
+                                                       FontSize="11"
+                                                       Foreground="#9CA3AF"
+                                                       Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- F. nacimiento + Género + Edad -->
+                                    <Grid ColumnDefinitions="*,16,*,16,120">
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="F. nacimiento"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <DatePicker SelectedDate="{Binding FechaNacimiento}"
+                                                        HorizontalAlignment="Stretch"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="Género"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <ComboBox Classes="AppCombo"
+                                                      ItemsSource="{Binding Generos}"
+                                                      SelectedItem="{Binding GeneroSeleccionado}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="4">
+                                            <TextBlock Classes="FieldLabel" Text="Edad"/>
+                                            <TextBox Classes="DisabledInput"
+                                                     Text="{Binding Edad}"
+                                                     IsReadOnly="True"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Ocupación -->
+                                    <StackPanel>
+                                        <TextBlock Classes="FieldLabel" Text="Ocupación principal"/>
+                                        <TextBox Classes="AppInput"
+                                                 Text="{Binding Ocupacion}"
+                                                 Watermark="Ej. Trabajadora doméstica · medio tiempo"/>
+                                    </StackPanel>
+
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- ── DIRECCIÓN Y CONTACTO ── -->
+                            <Border BorderBrush="#E5E7EB"
+                                    BorderThickness="0,1,0,0"
+                                    Margin="0,28,0,0"
+                                    Padding="0,0,0,0">
+                                <StackPanel Spacing="14">
+                                    <TextBlock Classes="SectionLabel" Text="DIRECCIÓN Y CONTACTO"/>
+
+                                    <Grid ColumnDefinitions="*,24,*">
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="Departamento"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <ComboBox Classes="AppCombo"
+                                                      ItemsSource="{Binding Departamentos}"
+                                                      SelectedItem="{Binding DepartamentoSeleccionado}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Classes="FieldLabel">
+                                                <Run Text="Municipio"/>
+                                                <Run Text="*" Foreground="#EF4444"/>
+                                            </TextBlock>
+                                            <ComboBox Classes="AppCombo"
+                                                      ItemsSource="{Binding Municipios}"
+                                                      SelectedItem="{Binding MunicipioSeleccionado}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <StackPanel>
+                                        <TextBlock Classes="FieldLabel">
+                                            <Run Text="Dirección detallada"/>
+                                            <Run Text="*" Foreground="#EF4444"/>
+                                        </TextBlock>
+                                        <TextBox Classes="AppInputMulti"
+                                                 Text="{Binding DireccionDetallada}"
+                                                 Watermark="Cantón, calle, casa #. Referencia de punto de encuentro."/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- ── SITUACIÓN DE VULNERABILIDAD ── -->
+                            <Border BorderBrush="#E5E7EB"
+                                    BorderThickness="0,1,0,0"
+                                    Margin="0,8,0,0"
+                                    Padding="0,0,0,0">
+                                <StackPanel Spacing="0">
+                                    <TextBlock Classes="SectionLabel" Text="SITUACIÓN DE VULNERABILIDAD"/>
+
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" Margin="0,0,0,16">
+                                        <CheckBox Grid.Row="0" Grid.Column="0"
+                                                  Classes="AppCheck"
+                                                  Content="Madre soltera jefa de hogar"
+                                                  IsChecked="{Binding EsMadreSoltera}"/>
+                                        <CheckBox Grid.Row="0" Grid.Column="1"
+                                                  Classes="AppCheck"
+                                                  Content="Persona con discapacidad"
+                                                  IsChecked="{Binding PersonaDiscapacidad}"/>
+                                        <CheckBox Grid.Row="1" Grid.Column="0"
+                                                  Classes="AppCheck"
+                                                  Content="Hogar bajo línea de pobreza"
+                                                  IsChecked="{Binding HogarPobreza}"/>
+                                        <CheckBox Grid.Row="1" Grid.Column="1"
+                                                  Classes="AppCheck"
+                                                  Content="Adulto mayor sin pensión"
+                                                  IsChecked="{Binding AdultoMayorSinPension}"/>
+                                        <CheckBox Grid.Row="2" Grid.Column="0"
+                                                  Classes="AppCheck"
+                                                  Content="Víctima de violencia intrafamiliar"
+                                                  IsChecked="{Binding VictimaViolencia}"/>
+                                        <CheckBox Grid.Row="2" Grid.Column="1"
+                                                  Classes="AppCheck"
+                                                  Content="Persona retornada"
+                                                  IsChecked="{Binding PersonaRetornada}"/>
+                                    </Grid>
+
+                                    <!-- Toggle autorización -->
+                                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,4,0,0">
+                                        <ToggleSwitch IsChecked="{Binding AutorizaDatos}"
+                                                      OnContent=""
+                                                      OffContent=""/>
+                                        <TextBlock Text="Autoriza el uso de sus datos para programas de la fundación"
+                                                   FontSize="13.5"
+                                                   Foreground="#374151"
+                                                   VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </TabItem>
+
+                    <!-- ─────────────── TAB 2: FAMILIARES ─────────────── -->
+                    <TabItem Header="Familiares">
+                        <StackPanel Margin="0,20,0,0" Spacing="16">
+                            <TextBlock Text="Composición del núcleo familiar"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#1C1C2E"/>
+
+                            <Grid ColumnDefinitions="*,24,*">
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Classes="FieldLabel" Text="N.º personas en el hogar"/>
+                                    <TextBox Classes="AppInput"
+                                             Text="{Binding NumPersonasHogar}"
+                                             Watermark="Ej. 5"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Classes="FieldLabel" Text="N.º hijos/as"/>
+                                    <TextBox Classes="AppInput"
+                                             Text="{Binding NumHijos}"
+                                             Watermark="Ej. 3"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel>
+                                <TextBlock Classes="FieldLabel" Text="Responsable económico del hogar"/>
+                                <TextBox Classes="AppInput"
+                                         Text="{Binding ResponsableEconomico}"
+                                         Watermark="Nombre del responsable (si es diferente al beneficiario)"/>
+                            </StackPanel>
+
+                            <Border Background="#F5F3FF"
+                                    CornerRadius="8"
+                                    Padding="14,10">
+                                <TextBlock Text="ℹ  La información familiar se usa para calcular el índice de vulnerabilidad y priorizar la asignación a programas."
+                                           FontSize="12.5"
+                                           Foreground="#5B21B6"
+                                           TextWrapping="Wrap"/>
+                            </Border>
+                        </StackPanel>
+                    </TabItem>
+
+                    <!-- ─────────────── TAB 3: NECESIDADES ─────────────── -->
+                    <TabItem Header="Necesidades">
+                        <StackPanel Margin="0,20,0,0" Spacing="16">
+                            <TextBlock Text="Programas requeridos"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#1C1C2E"/>
+                            <TextBlock Text="Seleccione los programas a los que el beneficiario será asignado."
+                                       FontSize="13"
+                                       Foreground="#6B7280"/>
+
+                            <!-- Tarjetas de programa -->
+                            <Grid ColumnDefinitions="*,12,*,12,*">
+                                <!-- Alimentación -->
+                                <Border Grid.Column="0"
+                                        BorderThickness="2"
+                                        CornerRadius="10"
+                                        Padding="16,14">
+                                    <Border.BorderBrush>
+                                        <SolidColorBrush Color="#7C3AED"/>
+                                    </Border.BorderBrush>
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="🍽" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Alimentación"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="#1C1C2E"/>
+                                        <TextBlock Text="Canasta básica mensual y nutrición infantil"
+                                                   FontSize="11.5"
+                                                   Foreground="#6B7280"
+                                                   TextWrapping="Wrap"
+                                                   HorizontalAlignment="Center"
+                                                   TextAlignment="Center"/>
+                                        <CheckBox Classes="AppCheck"
+                                                  Content="Incluir"
+                                                  IsChecked="{Binding NecesitaAlimentacion}"
+                                                  HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Educación -->
+                                <Border Grid.Column="2"
+                                        BorderThickness="1"
+                                        BorderBrush="#E5E7EB"
+                                        CornerRadius="10"
+                                        Padding="16,14">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="📚" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Educación"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="#1C1C2E"/>
+                                        <TextBlock Text="Útiles, becas y apoyo escolar comunitario"
+                                                   FontSize="11.5"
+                                                   Foreground="#6B7280"
+                                                   TextWrapping="Wrap"
+                                                   HorizontalAlignment="Center"
+                                                   TextAlignment="Center"/>
+                                        <CheckBox Classes="AppCheck"
+                                                  Content="Incluir"
+                                                  IsChecked="{Binding NecesitaEducacion}"
+                                                  HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Salud -->
+                                <Border Grid.Column="4"
+                                        BorderThickness="1"
+                                        BorderBrush="#E5E7EB"
+                                        CornerRadius="10"
+                                        Padding="16,14">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="🏥" FontSize="28" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="Salud comunitaria"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="#1C1C2E"/>
+                                        <TextBlock Text="Brigadas médicas y acceso a medicamentos"
+                                                   FontSize="11.5"
+                                                   Foreground="#6B7280"
+                                                   TextWrapping="Wrap"
+                                                   HorizontalAlignment="Center"
+                                                   TextAlignment="Center"/>
+                                        <CheckBox Classes="AppCheck"
+                                                  Content="Incluir"
+                                                  IsChecked="{Binding NecesitaSalud}"
+                                                  HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <StackPanel>
+                                <TextBlock Classes="FieldLabel" Text="Observaciones adicionales"/>
+                                <TextBox Classes="AppInputMulti"
+                                         Text="{Binding Observaciones}"
+                                         Watermark="Notas del voluntario sobre la situación del beneficiario..."
+                                         Height="100"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </TabItem>
+
+                    <!-- ─────────────── TAB 4: PROGRAMAS ─────────────── -->
+                    <TabItem Header="Programas">
+                        <StackPanel Margin="0,20,0,0" Spacing="14">
+                            <TextBlock Text="Historial de programas"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Foreground="#1C1C2E"/>
+                            <Border Background="#F9FAFB"
+                                    CornerRadius="8"
+                                    Padding="24,40">
+                                <StackPanel HorizontalAlignment="Center" Spacing="8">
+                                    <TextBlock Text="Sin programas asignados"
+                                               FontSize="14"
+                                               Foreground="#9CA3AF"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Una vez registrado el beneficiario, podrá asignarle programas desde esta pestaña."
+                                               FontSize="12"
+                                               Foreground="#D1D5DB"
+                                               TextWrapping="Wrap"
+                                               TextAlignment="Center"
+                                               MaxWidth="360"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </TabItem>
+
+                </TabControl>
+
+                <!-- ══ Mensaje de estado ══ -->
+                <Border IsVisible="{Binding MostrarMensaje}"
+                        Background="#F5F3FF"
+                        BorderBrush="#C4B5FD"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,10"
+                        Margin="0,20,0,0">
+                    <TextBlock Text="{Binding MensajeEstado}"
+                               FontSize="13"
+                               Foreground="#5B21B6"
+                               TextWrapping="Wrap"/>
+                </Border>
+
+                <!-- ══ Barra de acciones ══ -->
+                <Border BorderBrush="#E5E7EB"
+                        BorderThickness="0,1,0,0"
+                        Margin="0,24,0,0"
+                        Padding="0,16,0,0">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="10">
+                            <Button Classes="BtnGhost"
+                                    Content="Cancelar"
+                                    Command="{Binding CancelarCommand}"/>
+                            <Button Classes="BtnOutline"
+                                    Content="Guardar borrador"
+                                    Command="{Binding GuardarBorradorCommand}"/>
+                            <Button Classes="BtnPrimary"
+                                    Content="Registrar beneficiario"
+                                    Command="{Binding RegistrarCommand}"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</Window>

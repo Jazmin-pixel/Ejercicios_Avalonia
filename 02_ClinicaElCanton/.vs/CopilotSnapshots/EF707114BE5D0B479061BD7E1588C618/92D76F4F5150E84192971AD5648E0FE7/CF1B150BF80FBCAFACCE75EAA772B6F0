@@ -1,0 +1,154 @@
+﻿<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Width="1100"
+    Height="800"
+    Background="#ECEAE4"
+    Title="Clínica El Cantón">
+
+<Grid Margin="30">
+
+<Grid.ColumnDefinitions>
+    <ColumnDefinition Width="400"/>
+    <ColumnDefinition Width="30"/>
+    <ColumnDefinition Width="*"/>
+</Grid.ColumnDefinitions>
+
+<!-- IZQUIERDA -->
+<StackPanel Grid.Column="0">
+
+<TextBlock Text="Nueva cita médica"
+           FontSize="36"
+           FontWeight="Bold"/>
+
+<TextBlock Text="Selecciona fecha, hora y completa los datos del paciente."
+           Margin="0,10"/>
+
+<TextBlock Text="SELECCIONA FECHA"
+           Margin="0,40,0,10"
+           Foreground="#6D28D9"
+           FontWeight="Bold"/>
+
+<Calendar SelectedDate="{Binding FechaSeleccionada}"/>
+
+<TextBlock Text="HORARIOS DISPONIBLES"
+           Margin="0,30,0,15"
+           Foreground="#6D28D9"
+           FontWeight="Bold"/>
+
+<ItemsControl ItemsSource="{Binding Horarios}">
+
+<ItemsControl.ItemsPanel>
+<ItemsPanelTemplate>
+<UniformGrid Columns="3"/>
+</ItemsPanelTemplate>
+</ItemsControl.ItemsPanel>
+
+<ItemsControl.ItemTemplate>
+<DataTemplate>
+
+<ToggleButton Content="{Binding Hora}"
+              IsChecked="{Binding Seleccionado}"
+              IsEnabled="{Binding Ocupado, Converter={StaticResource InverseBooleanConverter}}"
+              Width="100"
+              Height="45"/>
+
+</DataTemplate>
+
+</ItemsControl.ItemTemplate>
+
+</ItemsControl>
+
+</StackPanel>
+
+<!-- DERECHA -->
+<StackPanel Grid.Column="2" Spacing="15">
+
+<TextBlock Text="DATOS DE LA CITA"
+           Foreground="#6D28D9"
+           FontWeight="Bold"/>
+
+<TextBlock Text="Paciente"/>
+
+<TextBox Watermark="Nombre del paciente, DUI o expediente"/>
+
+<Grid ColumnDefinitions="*,*">
+
+<StackPanel Grid.Column="0">
+<TextBlock Text="Médico asignado"/>
+<ComboBox SelectedItem="{Binding MedicoSeleccionado}">
+<ComboBoxItem>Dr. Henríquez</ComboBoxItem>
+<ComboBoxItem>Dra. Martínez</ComboBoxItem>
+<ComboBoxItem>Dr. López</ComboBoxItem>
+</ComboBox>
+</StackPanel>
+
+<StackPanel Grid.Column="1">
+
+<TextBlock Text="Tipo de consulta"/>
+
+<ComboBox>
+<ComboBoxItem>General</ComboBoxItem>
+<ComboBoxItem>Control</ComboBoxItem>
+<ComboBoxItem>Especialidad</ComboBoxItem>
+<ComboBoxItem>Urgencia</ComboBoxItem>
+</ComboBox>
+
+</StackPanel>
+
+</Grid>
+
+<TextBlock Text="Motivo"/>
+
+<TextBox AcceptsReturn="True"
+         Height="100"
+         MaxLength="300"/>
+
+<Border BorderBrush="#DDD"
+        BorderThickness="1"
+        CornerRadius="10"
+        Padding="20">
+
+<StackPanel>
+
+<TextBlock Text="RESUMEN DE LA CITA"
+           Foreground="Gray"/>
+
+<TextBlock Text="{Binding Resumen}"
+           FontWeight="Bold"
+           FontSize="22"/>
+
+</StackPanel>
+
+</Border>
+
+<StackPanel Orientation="Horizontal" Spacing="10">
+
+<ToggleSwitch IsChecked="{Binding EnviarSMS}"/>
+<TextBlock Text="Enviar recordatorio por SMS"/>
+
+</StackPanel>
+
+<StackPanel Orientation="Horizontal" Spacing="10">
+
+<ToggleSwitch IsChecked="{Binding PrimeraConsulta}"/>
+<TextBlock Text="Es la primera consulta del paciente"/>
+
+</StackPanel>
+
+<Button Content="Agendar cita"
+        HorizontalAlignment="Right"
+        Width="170"
+        Height="50"
+        Background="#6D28D9"
+        Foreground="White"
+        Command="{Binding AgendarCommand}"/>
+
+</StackPanel>
+
+</Grid>
+
+</Window>

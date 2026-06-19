@@ -1,0 +1,474 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AlcaldiaColon.ViewModels"
+        xmlns:conv="using:AlcaldiaColon.Converters"
+        x:Class="AlcaldiaColon.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Alcaldía de Colón — Atención ciudadana"
+        Width="720" Height="780"
+        MinWidth="560" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundPageBrush}">
+
+  <Window.Resources>
+    <conv:StepVisibilityConverter x:Key="StepVis"/>
+    <conv:BoolToColorConverter x:Key="BoolColor"/>
+    <conv:SeverityToColorConverter x:Key="SevColor"/>
+    <conv:EqualityConverter x:Key="EqualConv"/>
+  </Window.Resources>
+
+  <DockPanel>
+
+    <!-- ══ BARRA SUPERIOR ══ -->
+    <Border DockPanel.Dock="Top"
+            Background="White"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="20,0">
+      <Grid ColumnDefinitions="Auto,*,Auto" Height="52">
+        <!-- Logo / icono -->
+        <Border Grid.Column="0"
+                Width="28" Height="28"
+                CornerRadius="6"
+                Background="{StaticResource PrimaryPurpleBrush}"
+                VerticalAlignment="Center"
+                Margin="0,0,10,0"/>
+        <TextBlock Grid.Column="0"
+                   Text="A"
+                   Foreground="White"
+                   FontWeight="Bold"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,0"/>
+        <!-- Título -->
+        <TextBlock Grid.Column="1"
+                   Text="Alcaldía de Colón — Atención ciudadana"
+                   FontSize="14"
+                   FontWeight="Medium"
+                   Foreground="{StaticResource TextPrimaryBrush}"
+                   VerticalAlignment="Center"/>
+        <!-- Badge municipio -->
+        <Border Grid.Column="2"
+                Background="#F0FDF4"
+                BorderBrush="#BBF7D0"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="8,4">
+          <TextBlock Text="MUNICIPIO DE COLÓN"
+                     FontSize="10"
+                     FontWeight="Bold"
+                     Foreground="#15803D"
+                     LetterSpacing="0.8"/>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ══ CONTENIDO PRINCIPAL ══ -->
+    <ScrollViewer DockPanel.Dock="Bottom"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+      <Grid>
+
+        <!-- ── STEP 0: FORMULARIO ── -->
+        <StackPanel IsVisible="{Binding CurrentStep, Converter={StaticResource StepVis}, ConverterParameter=0}"
+                    Margin="32,24,32,32"
+                    Spacing="0">
+
+          <!-- Encabezado -->
+          <TextBlock Text="Reportar un incidente"
+                     FontSize="26"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource TextPrimaryBrush}"/>
+          <TextBlock Text="Cuéntanos qué pasa. La alcaldía dará seguimiento en máximo 5 días hábiles."
+                     FontSize="13"
+                     Foreground="{StaticResource TextSecondaryBrush}"
+                     Margin="0,6,0,0"
+                     TextWrapping="Wrap"/>
+
+          <!-- ── TIPO DE INCIDENTE ── -->
+          <TextBlock Text="¿QUÉ TIPO DE INCIDENTE REPORTAS?"
+                     Classes="SectionLabel"/>
+
+          <ItemsControl ItemsSource="{Binding IncidentTypes}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:IncidentTypeViewModel">
+                <Button Width="192" Height="90"
+                        Margin="0,0,8,8"
+                        Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).SelectTypeCommand}"
+                        CommandParameter="{Binding}"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="0"
+                        Cursor="Hand">
+                  <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                      <Setter Property="Background" Value="#F5F0FF"/>
+                    </Style>
+                  </Button.Styles>
+                  <!-- Borde dinámico según selección -->
+                  <Border CornerRadius="12"
+                          Padding="12,10"
+                          BorderThickness="2">
+                    <Border.BorderBrush>
+                      <MultiBinding Converter="{StaticResource BoolColor}">
+                        <Binding Path="IsSelected"/>
+                      </MultiBinding>
+                    </Border.BorderBrush>
+                    <Border.Background>
+                      <MultiBinding Converter="{StaticResource BoolColor}">
+                        <Binding Path="IsSelected"/>
+                        <Binding Source="bg"/>
+                      </MultiBinding>
+                    </Border.Background>
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="6">
+                      <TextBlock Text="{Binding Info.Emoji}"
+                                 FontSize="28"
+                                 HorizontalAlignment="Center"/>
+                      <TextBlock Text="{Binding Info.Label}"
+                                 FontSize="12"
+                                 FontWeight="Medium"
+                                 HorizontalAlignment="Center"
+                                 TextAlignment="Center"
+                                 TextWrapping="Wrap"
+                                 MaxWidth="160"
+                                 Foreground="{StaticResource TextPrimaryBrush}"/>
+                    </StackPanel>
+                  </Border>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- ── UBICACIÓN ── -->
+          <TextBlock Text="¿DÓNDE ESTÁ EL PROBLEMA?"
+                     Classes="SectionLabel"/>
+
+          <TextBlock Text="Dirección o referencia"
+                     FontSize="12"
+                     Foreground="{StaticResource TextSecondaryBrush}"
+                     Margin="0,0,0,4"/>
+
+          <Grid ColumnDefinitions="*,8,Auto">
+            <TextBox Grid.Column="0"
+                     Classes="FormInput"
+                     Text="{Binding Location}"
+                     Watermark="Ej: Calle Vieja, frente a la cancha del cantón Lourdes"/>
+            <Button Grid.Column="2"
+                    Classes="GpsBtn"
+                    Command="{Binding UseGpsCommand}"
+                    IsEnabled="{Binding !IsGpsLoading}"
+                    Height="44">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="📍" FontSize="14"/>
+                <TextBlock Text="{Binding IsGpsLoading, StringFormat={}{0:Usar GPS}}"
+                           FontSize="13" FontWeight="SemiBold"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+
+          <!-- Estado GPS -->
+          <TextBlock Text="{Binding GpsStatus}"
+                     FontSize="12"
+                     Foreground="{StaticResource AccentGreenBrush}"
+                     Margin="0,4,0,0"
+                     IsVisible="{Binding GpsStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+          <!-- ── SEVERIDAD ── -->
+          <TextBlock Text="¿QUÉ TAN GRAVE ES?"
+                     Classes="SectionLabel"/>
+
+          <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,4">
+            <TextBlock Grid.Column="0" Text="Leve"
+                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"/>
+            <Slider Grid.Column="1"
+                    Minimum="1" Maximum="5"
+                    TickFrequency="1"
+                    IsSnapToTickEnabled="True"
+                    Value="{Binding Severity}"
+                    Margin="8,0"
+                    Foreground="{StaticResource PrimaryPurpleBrush}"/>
+            <TextBlock Grid.Column="2" Text="Urgente"
+                       FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"/>
+          </Grid>
+
+          <!-- Etiqueta de severidad -->
+          <Border HorizontalAlignment="Center"
+                  Padding="16,6"
+                  CornerRadius="20"
+                  Margin="0,4,0,0">
+            <Border.Background>
+              <Binding Path="Severity" Converter="{StaticResource SevColor}"/>
+            </Border.Background>
+            <TextBlock Text="{Binding SeverityLabel}"
+                       FontSize="14"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center">
+              <TextBlock.Foreground>
+                <Binding Path="Severity" Converter="{StaticResource SevColor}" ConverterParameter="text"/>
+              </TextBlock.Foreground>
+            </TextBlock>
+          </Border>
+
+          <!-- Barras de severidad visual -->
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4" Margin="0,8,0,0">
+            <Border Width="44" Height="6" CornerRadius="3" Background="{StaticResource AccentGreenBrush}"/>
+            <Border Width="44" Height="6" CornerRadius="3">
+              <Border.Background>
+                <Binding Path="Severity" Converter="{StaticResource SevColor}" ConverterParameter="bar2"/>
+              </Border.Background>
+            </Border>
+            <Border Width="44" Height="6" CornerRadius="3">
+              <Border.Background>
+                <Binding Path="Severity" Converter="{StaticResource SevColor}" ConverterParameter="bar3"/>
+              </Border.Background>
+            </Border>
+            <Border Width="44" Height="6" CornerRadius="3">
+              <Border.Background>
+                <Binding Path="Severity" Converter="{StaticResource SevColor}" ConverterParameter="bar4"/>
+              </Border.Background>
+            </Border>
+            <Border Width="44" Height="6" CornerRadius="3">
+              <Border.Background>
+                <Binding Path="Severity" Converter="{StaticResource SevColor}" ConverterParameter="bar5"/>
+              </Border.Background>
+            </Border>
+          </StackPanel>
+
+          <!-- ── FOTO ── -->
+          <TextBlock Text="FOTO DEL INCIDENTE (OPCIONAL)"
+                     Classes="SectionLabel"/>
+
+          <!-- Zona de carga de foto -->
+          <Border BorderBrush="{StaticResource BorderBrush}"
+                  BorderThickness="1.5"
+                  CornerRadius="12"
+                  Background="White"
+                  Padding="24"
+                  IsVisible="{Binding PhotoPaths.Count, Converter={x:Static ObjectConverters.IsNull}}">
+            <StackPanel HorizontalAlignment="Center" Spacing="8">
+              <TextBlock Text="📷" FontSize="32" HorizontalAlignment="Center"/>
+              <TextBlock Text="Arrastra una foto aquí o haz clic para subir"
+                         FontSize="13" FontWeight="Medium"
+                         Foreground="{StaticResource TextPrimaryBrush}"
+                         HorizontalAlignment="Center"/>
+              <TextBlock Text="JPG, PNG · máx 5 MB · hasta 3 fotos"
+                         FontSize="11"
+                         Foreground="{StaticResource TextSecondaryBrush}"
+                         HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Botón agregar foto -->
+          <Button Classes="SecondaryBtn"
+                  Content="+ Agregar foto"
+                  IsVisible="{Binding CanAddMorePhotos}"
+                  Command="{Binding OpenPhotoPickerCommand}"
+                  Margin="0,8,0,0"
+                  HorizontalAlignment="Left"/>
+
+          <!-- Lista de fotos seleccionadas -->
+          <ItemsControl ItemsSource="{Binding PhotoPaths}" Margin="0,8,0,0">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Width="80" Height="80"
+                        CornerRadius="8"
+                        Background="#EDE7F6"
+                        Margin="0,0,8,8"
+                        ClipToBounds="True">
+                  <Grid>
+                    <TextBlock Text="🖼️" FontSize="32"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                    <Button Background="#AA000000"
+                            Foreground="White"
+                            FontSize="10"
+                            Content="Quitar"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Bottom"
+                            Padding="0,2"
+                            Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).RemovePhotoCommand}"
+                            CommandParameter="{Binding}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <!-- ── DATOS DE CONTACTO ── -->
+          <TextBlock Text="DATOS PARA SEGUIMIENTO"
+                     Classes="SectionLabel"/>
+
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Grid.Column="0" Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <TextBlock Text="Nombre" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBlock Text="*" Foreground="{StaticResource AccentRedBrush}" FontSize="12"/>
+              </StackPanel>
+              <TextBox Classes="FormInput"
+                       Text="{Binding ReporterName}"
+                       Watermark="Elena Hernández Cruz"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="4">
+              <StackPanel Orientation="Horizontal" Spacing="2">
+                <TextBlock Text="Teléfono" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
+                <TextBlock Text="*" Foreground="{StaticResource AccentRedBrush}" FontSize="12"/>
+              </StackPanel>
+              <TextBox Classes="FormInput"
+                       Text="{Binding ReporterPhone}"
+                       Watermark="7234-8956"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- Toggle SMS -->
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,12,0,0">
+            <ToggleSwitch IsChecked="{Binding WantsSms}"
+                          OnContent="" OffContent=""
+                          Margin="0"/>
+            <TextBlock Text="Quiero recibir actualizaciones por SMS"
+                       FontSize="13"
+                       Foreground="{StaticResource TextPrimaryBrush}"
+                       VerticalAlignment="Center"/>
+          </StackPanel>
+
+          <!-- Error de validación -->
+          <Border Background="#FEF2F2"
+                  BorderBrush="#FECACA"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="12,10"
+                  Margin="0,12,0,0"
+                  IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding ValidationError}"
+                       FontSize="13"
+                       Foreground="{StaticResource AccentRedBrush}"
+                       TextWrapping="Wrap"/>
+          </Border>
+
+          <!-- Botones acción -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Right"
+                      Spacing="10"
+                      Margin="0,20,0,0">
+            <Button Classes="SecondaryBtn"
+                    Content="Cancelar"
+                    Command="{Binding CancelCommand}"/>
+            <Button Classes="PrimaryBtn"
+                    Command="{Binding SubmitCommand}"
+                    IsEnabled="{Binding !IsSending}">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding IsSending, StringFormat={}{0:Enviando…}}"
+                           IsVisible="{Binding IsSending}"/>
+                <TextBlock Text="Enviar reporte"
+                           IsVisible="{Binding !IsSending}"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+        </StackPanel>
+
+        <!-- ── STEP 1: CONFIRMACIÓN ── -->
+        <StackPanel IsVisible="{Binding CurrentStep, Converter={StaticResource StepVis}, ConverterParameter=1}"
+                    Margin="32,60,32,32"
+                    HorizontalAlignment="Center"
+                    MaxWidth="480"
+                    Spacing="16">
+
+          <!-- Ícono éxito -->
+          <Border Width="80" Height="80"
+                  CornerRadius="40"
+                  Background="#F0FDF4"
+                  HorizontalAlignment="Center">
+            <TextBlock Text="✓"
+                       FontSize="40"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource AccentGreenBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+          </Border>
+
+          <TextBlock Text="¡Reporte enviado exitosamente!"
+                     FontSize="22"
+                     FontWeight="Bold"
+                     Foreground="{StaticResource TextPrimaryBrush}"
+                     HorizontalAlignment="Center"
+                     TextAlignment="Center"/>
+
+          <TextBlock Text="La alcaldía municipal de Colón dará seguimiento a tu reporte. Recibirás una respuesta en un plazo máximo de 5 días hábiles."
+                     FontSize="13"
+                     Foreground="{StaticResource TextSecondaryBrush}"
+                     HorizontalAlignment="Center"
+                     TextAlignment="Center"
+                     TextWrapping="Wrap"/>
+
+          <!-- Número de ticket -->
+          <Border Background="{StaticResource PrimaryPurpleLightBrush}"
+                  BorderBrush="#D8B4FE"
+                  BorderThickness="1"
+                  CornerRadius="12"
+                  Padding="24,20">
+            <StackPanel HorizontalAlignment="Center" Spacing="6">
+              <TextBlock Text="NÚMERO DE SEGUIMIENTO"
+                         FontSize="10"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource PrimaryPurpleBrush}"
+                         HorizontalAlignment="Center"
+                         LetterSpacing="1.2"/>
+              <TextBlock Text="{Binding TicketNumber}"
+                         FontSize="28"
+                         FontWeight="Bold"
+                         Foreground="{StaticResource PrimaryPurpleBrush}"
+                         HorizontalAlignment="Center"
+                         FontFamily="Courier New, Monospace"/>
+              <TextBlock Text="Guarda este número para consultar el estado de tu reporte."
+                         FontSize="11"
+                         Foreground="{StaticResource TextSecondaryBrush}"
+                         HorizontalAlignment="Center"
+                         TextAlignment="Center"
+                         TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Info SMS si aplica -->
+          <Border Background="#F0FDF4"
+                  BorderBrush="#BBF7D0"
+                  BorderThickness="1"
+                  CornerRadius="8"
+                  Padding="14,10"
+                  IsVisible="{Binding WantsSms}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="📱" FontSize="16" VerticalAlignment="Center"/>
+              <TextBlock Text="Recibirás actualizaciones por SMS al número que registraste."
+                         FontSize="12"
+                         Foreground="#15803D"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+
+          <Button Classes="PrimaryBtn"
+                  Content="Reportar otro incidente"
+                  HorizontalAlignment="Center"
+                  Command="{Binding NewReportCommand}"
+                  Margin="0,8,0,0"/>
+
+        </StackPanel>
+
+      </Grid>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

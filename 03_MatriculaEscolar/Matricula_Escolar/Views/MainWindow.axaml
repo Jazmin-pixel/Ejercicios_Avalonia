@@ -1,0 +1,177 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Matricula_Escolar.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Matricula_Escolar.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Escuela San José — Matrícula 2026" Background="#F9F9F9" WindowStartupLocation="CenterScreen"
+        Width="850" Height="650">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="30">
+        
+        <Grid Grid.Row="0" RowDefinitions="Auto, Auto, Auto" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Spacing="10">
+                <Border Background="#7B3FE4" CornerRadius="4" Width="20" Height="20"/>
+                <TextBlock Text="Escuela San José — Matrícula 2026" FontSize="12" Foreground="#666666" VerticalAlignment="Center"/>
+            </StackPanel>
+            
+            <TextBlock Grid.Row="1" Text="Matrícula del año lectivo 2026" FontSize="26" FontWeight="Bold" Foreground="#1A1A1A" Margin="0,15,0,5"/>
+            <TextBlock Grid.Row="2" Text="Completa los 4 pasos para inscribir al estudiante." FontSize="14" Foreground="#666666" Margin="0,0,0,25"/>
+
+            <Grid Grid.Row="2" Margin="0,40,0,10" HorizontalAlignment="Center" Width="600">
+                <ProgressBar Value="{Binding PasoActual}" Minimum="1" Maximum="4" Height="2" Background="#E0E0E0" Foreground="#7B3FE4" VerticalAlignment="Center"/>
+                <UniformGrid Columns="4" Width="600">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Ellipse Width="24" Height="24" Fill="{Binding ColorPaso1}"/>
+                        <TextBlock Text="Estudiante" FontSize="11" FontWeight="{Binding WeightPaso1}" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Center">
+                        <Ellipse Width="24" Height="24" Fill="{Binding ColorPaso2}"/>
+                        <TextBlock Text="Acudiente" FontSize="11" FontWeight="{Binding WeightPaso2}" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Center">
+                        <Ellipse Width="24" Height="24" Fill="{Binding ColorPaso3}"/>
+                        <TextBlock Text="Documentos" FontSize="11" FontWeight="{Binding WeightPaso3}" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Center">
+                        <Ellipse Width="24" Height="24" Fill="{Binding ColorPaso4}"/>
+                        <TextBlock Text="Confirmación" FontSize="11" FontWeight="{Binding WeightPaso4}" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </UniformGrid>
+            </Grid>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <Border Background="White" CornerRadius="12" Padding="25" BoxShadow="0 4 12 0 #0A000000" Margin="10">
+                <Grid>
+                    <StackPanel Spacing="15" IsVisible="{Binding MostrarPaso1}">
+                        <TextBlock Text="PASO 1 · DATOS DEL ESTUDIANTE" FontSize="13" FontWeight="Bold" Foreground="#7B3FE4"/>
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" Margin="0,10,0,0">
+                            <StackPanel Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="Nombres del estudiante*" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBox Text="{Binding Matricula.NombresEstudiante, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Apellidos del estudiante*" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBox Text="{Binding Matricula.ApellidosEstudiante, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,15">
+                                <TextBlock Text="NIE (Número de Identificación)*" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBox Text="{Binding Matricula.Nie, Mode=TwoWay}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,15">
+                                <TextBlock Text="Grado de Inscripción*" FontSize="12" Margin="0,0,0,5"/>
+                                <ComboBox SelectedItem="{Binding GradoSeleccionado, Mode=TwoWay}" HorizontalAlignment="Stretch">
+                                    <ComboBoxItem Content="1° Grado" IsSelected="True"/>
+                                    <ComboBoxItem Content="2° Grado"/>
+                                    <ComboBoxItem Content="3° Grado"/>
+                                    <ComboBoxItem Content="4° Grado"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="15" IsVisible="{Binding MostrarPaso2}">
+                        <TextBlock Text="PASO 2 · DATOS DEL ACUDIENTE" FontSize="13" FontWeight="SemiBold" Foreground="#7B3FE4"/>
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto, Auto" Margin="0,10,0,0">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,15">
+                                <TextBlock Text="Parentesco con el estudiante*" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <ComboBox SelectedItem="{Binding ParentescoSeleccionado, Mode=TwoWay}" HorizontalAlignment="Stretch" Height="40" CornerRadius="6" BorderBrush="#D0D0D0">
+                                    <ComboBoxItem Content="Madre" IsSelected="True"/>
+                                    <ComboBoxItem Content="Padre"/>
+                                    <ComboBoxItem Content="Tío/a"/>
+                                    <ComboBoxItem Content="Abuelo/a"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="12,0,0,15">
+                                <TextBlock Text="DUI*" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.DuiAcudiente, Mode=TwoWay}" PlaceholderText="00000000-0" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,15">
+                                <TextBlock Text="Nombres*" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.NombresAcudiente, Mode=TwoWay}" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="12,0,0,15">
+                                <TextBlock Text="Apellidos*" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.ApellidosAcudiente, Mode=TwoWay}" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,12,15">
+                                <TextBlock Text="Teléfono*" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.Telefono, Mode=TwoWay}" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="2" Grid.Column="1" Margin="12,0,0,15">
+                                <TextBlock Text="Correo electrónico" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.Correo, Mode=TwoWay}" PlaceholderText="ejemplo@correo.com" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,15">
+                                <TextBlock Text="Lugar de trabajo" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                                <TextBox Text="{Binding Matricula.LugarTrabajo, Mode=TwoWay}" Height="40" CornerRadius="6" BorderBrush="#D0D0D0" VerticalContentAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Dirección laboral" FontSize="13" FontWeight="Medium" Margin="0,0,0,6" Foreground="#1A1A1A"/>
+                            <TextBox Text="{Binding Matricula.DireccionLaboral, Mode=TwoWay}" Height="80" CornerRadius="6" BorderBrush="#D0D0D0" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="10"/>
+                        </StackPanel>
+                        <StackPanel Spacing="12" Margin="0,10,0,0">
+                            <StackPanel.Styles>
+                                <Style Selector="ToggleSwitch:checked /template/ Border#SwitchKnobBounds">
+                                    <Setter Property="Background" Value="#7B3FE4"/>
+                                </Style>
+                            </StackPanel.Styles>
+                            <ToggleSwitch IsChecked="{Binding Matricula.AutorizoRecoger, Mode=TwoWay}" Content="Autorizo recoger al estudiante a la salida" OffContent="" OnContent="" Foreground="#1A1A1A" FontSize="14"/>
+                            <ToggleSwitch IsChecked="{Binding Matricula.EsContactoEmergencia, Mode=TwoWay}" Content="Soy contacto de emergencia principal" OffContent="" OnContent="" Foreground="#1A1A1A" FontSize="14"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Spacing="15" IsVisible="{Binding MostrarPaso3}">
+                        <TextBlock Text="PASO 3 · DOCUMENTACIÓN RECIBIDA" FontSize="13" FontWeight="Bold" Foreground="#7B3FE4"/>
+                        <StackPanel Spacing="12" Margin="0,15,0,0">
+                            <CheckBox IsChecked="{Binding Matricula.PartidaNacimiento, Mode=TwoWay}" Content="Copia de Partida de Nacimiento certificada"/>
+                            <CheckBox IsChecked="{Binding Matricula.FotosEstudiante, Mode=TwoWay}" Content="2 Fotos tamaño carné recientes del estudiante"/>
+                            <CheckBox IsChecked="{Binding Matricula.ConstanciaConducta, Mode=TwoWay}" Content="Constancia de buena conducta del colegio anterior"/>
+                            <CheckBox IsChecked="{Binding Matricula.CertificadoGradoAnterior, Mode=TwoWay}" Content="Certificado de promoción del grado anterior original"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Spacing="15" IsVisible="{Binding MostrarPaso4}">
+                        <TextBlock Text="PASO 4 · RESUMEN DE MATRÍCULA" FontSize="13" FontWeight="Bold" Foreground="#7B3FE4"/>
+                        <Border Background="#FAFAFA" CornerRadius="8" Padding="20" BorderBrush="#E0E0E0" BorderThickness="1">
+                            <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *">
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,20">
+                                    <TextBlock Text="Estudiante:" FontSize="12" Foreground="#757575" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding NombreCompletoEstudiante}" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,20">
+                                    <TextBlock Text="Grado Solicitado:" FontSize="12" Foreground="#757575" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding GradoTexto}" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="0">
+                                    <TextBlock Text="Acudiente Responsable:" FontSize="12" Foreground="#757575" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding NombreCompletoAcudiente}" FontSize="15" FontWeight="Bold" Foreground="#1A1A1A"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Padding="0,20,0,0" Margin="0,10,0,0">
+            <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+                <Button Grid.Column="0" Content="‹ Anterior" Command="{Binding AnteriorCommand}" Width="100" HorizontalContentAlignment="Center"/>
+                <Button Grid.Column="2" Content="Cancelar" Command="{Binding CancelarCommand}" Background="Transparent" Foreground="#666666" Margin="0,0,10,0"/>
+                <Button Grid.Column="3" Content="{Binding TextoBotonSiguiente}" Command="{Binding SiguienteCommand}" Background="#7B3FE4" Foreground="White" Width="160" FontWeight="Bold" CornerRadius="6" HorizontalContentAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>
